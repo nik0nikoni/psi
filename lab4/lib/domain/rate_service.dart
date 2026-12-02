@@ -69,9 +69,11 @@ class RateService {
 
     try {
       for (var step = 0; step < maxStepsBack; step++) {
-        final rates = stored[date] ?? await _source.fetch(date);
+        // The newest working day is always asked online: it also tells whether the source is reachable,
+        // so that stored data is never shown as fresh while the device is offline.
+        final rates = step == 0 ? await _source.fetch(date) : stored[date] ?? await _source.fetch(date);
         if (rates != null) {
-          final storeError = stored.containsKey(date) ? null : await _trySave([rates]);
+          final storeError = step > 0 && stored.containsKey(date) ? null : await _trySave([rates]);
           return LatestRatesResult(requestedDate: requested, rates: rates, storeError: storeError);
         }
         date = _workingDayOnOrBefore(date.subtract(const Duration(days: 1)));
@@ -96,9 +98,11 @@ class RateService {
     final to = today;
     final from = to.subtract(Duration(days: dayCount - 1));
     final stored = await _store.loadAll();
+    final workingDays = _workingDays(from, to).toList();
+    // Past days never change and are reused; the newest one is always asked to detect being offline.
     final missing = [
-      for (final day in _workingDays(from, to))
-        if (!stored.containsKey(day)) day,
+      for (final day in workingDays)
+        if (!stored.containsKey(day) || day == workingDays.last) day,
     ];
 
     final received = <DailyRates>[];
