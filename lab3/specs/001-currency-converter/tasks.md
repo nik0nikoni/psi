@@ -118,9 +118,9 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 ## Phase 8: Polish (branch `lab3-report`)
 
-- [ ] T033 [P] Write `README.md` (run, test command, file locations, structure)
-- [ ] T034 [P] Write `REPORT.md` (source choice, agent and models, first-try successes, agent mistakes and manual fixes, conformance to the spec)
-- [ ] T035 Update the repository root `README.md` table with lab 3
+- [X] T033 [P] Write `README.md` (run, test command, file locations, structure)
+- [X] T034 [P] Write `REPORT.md` (source choice, agent and models, first-try successes, agent mistakes and manual fixes, conformance to the spec)
+- [X] T035 Update the repository root `README.md` table with lab 3
 
 ---
 
