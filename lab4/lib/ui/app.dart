@@ -40,7 +40,13 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
-    widget.converter.load();
+    // The month is loaded right away, not when its tab is opened: it also covers the week,
+    // so both comparison screens have cached data if the network disappears later.
+    widget.converter.load().then((_) {
+      if (mounted && widget.month.history == null && !widget.month.isLoading) {
+        widget.month.load();
+      }
+    });
   }
 
   void _select(int index) {
