@@ -93,9 +93,9 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: quickstart scenarios 6 and 7.
 
-- [ ] T020 [P] [US3] Implement `JsonRateCache : IRateCache` (atomic save via `.tmp`, tolerant load, `IsFromCache = true`) in `src/CurrencyConverter.Infrastructure/Caching/JsonRateCache.cs` (contracts/rate-cache.md, data-model.md `RateSet.IsFromCache`)
-- [ ] T021 [US3] In `RateService`: save every loaded set (save error → `CacheSaveFailed`), on `RateSourceException` return `SourceFailed` with `CachedRates` from the cache
-- [ ] T022 [US3] In `MainViewModel`: for `SourceFailed` ask `IUserDialogs.Confirm` when a cache exists, use it with « · из кэша» and the cache notice; otherwise show the error in `StatusText`; show cache-save notice; wire `JsonRateCache` in `App.xaml.cs`
+- [X] T020 [P] [US3] Implement `JsonRateCache : IRateCache` (atomic save via `.tmp`, tolerant load, `IsFromCache = true`) in `src/CurrencyConverter.Infrastructure/Caching/JsonRateCache.cs` (contracts/rate-cache.md, data-model.md `RateSet.IsFromCache`)
+- [X] T021 [US3] In `RateService`: save every loaded set (save error → `CacheSaveFailed`), on `RateSourceException` return `SourceFailed` with `CachedRates` from the cache
+- [X] T022 [US3] In `MainViewModel`: for `SourceFailed` ask `IUserDialogs.Confirm` when a cache exists, use it with « · из кэша» and the cache notice; otherwise show the error in `StatusText`; show cache-save notice; wire `JsonRateCache` in `App.xaml.cs`
 
 **Checkpoint**: all user stories work; commit and open PR `lab3-implementation → main`.
 

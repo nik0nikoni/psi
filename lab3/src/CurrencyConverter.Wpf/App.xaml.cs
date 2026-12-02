@@ -5,6 +5,7 @@ using CurrencyConverter.Core.Conversion;
 using CurrencyConverter.Core.Services;
 using CurrencyConverter.Core.Validation;
 using CurrencyConverter.Infrastructure.Bnm;
+using CurrencyConverter.Infrastructure.Caching;
 using CurrencyConverter.Infrastructure.Configuration;
 using CurrencyConverter.Infrastructure.Time;
 using CurrencyConverter.Presentation.Abstractions;
@@ -32,7 +33,8 @@ public partial class App : Application
         _httpClient = new HttpClient { Timeout = RequestTimeout };
 
         var source = new BnmRateSource(_httpClient, options.SourceUrl, new BnmXmlParser(), clock);
-        var viewModel = new MainViewModel(new RateService(source), clock, new ConversionCalculator(), new AmountValidator());
+        var rateService = new RateService(source, new JsonRateCache(options.CacheFile));
+        var viewModel = new MainViewModel(rateService, clock, new ConversionCalculator(), new AmountValidator(), _dialogs);
 
         var mainWindow = new MainWindow { DataContext = viewModel };
         MainWindow = mainWindow;

@@ -1,4 +1,5 @@
 using CurrencyConverter.Core.Abstractions;
+using CurrencyConverter.Core.Exceptions;
 using CurrencyConverter.Core.Models;
 
 namespace CurrencyConverter.Core.Services;
@@ -8,22 +9,31 @@ public sealed class RateService : IRateService
     public const int MaxAttempts = 10;
 
     private readonly IRateSource _source;
+    private readonly IRateCache _cache;
 
-    public RateService(IRateSource source)
+    public RateService(IRateSource source, IRateCache cache)
     {
         _source = source;
+        _cache = cache;
     }
 
     public async Task<RateLoadResult> LoadAsync(DateOnly requestedDate, CancellationToken cancellationToken = default)
     {
         var date = ToWorkingDay(requestedDate);
-        for (var attempt = 0; attempt < MaxAttempts; attempt++, date = date.AddDays(-1))
+        try
         {
-            var rates = await _source.GetRatesAsync(date, cancellationToken);
-            if (rates is not null)
+            for (var attempt = 0; attempt < MaxAttempts; attempt++, date = date.AddDays(-1))
             {
-                return RateLoadResult.Loaded(requestedDate, rates);
+                var rates = await _source.GetRatesAsync(date, cancellationToken);
+                if (rates is not null)
+                {
+                    return RateLoadResult.Loaded(requestedDate, rates, TrySave(rates));
+                }
             }
+        }
+        catch (RateSourceException exception)
+        {
+            return RateLoadResult.SourceFailed(requestedDate, exception.Message, _cache.Load());
         }
 
         return RateLoadResult.NotFound(requestedDate);
@@ -36,4 +46,18 @@ public sealed class RateService : IRateService
         DayOfWeek.Sunday => date.AddDays(-2),
         _ => date,
     };
+
+    // A cache write failure must not hide freshly loaded rates; it is only reported.
+    private string? TrySave(RateSet rates)
+    {
+        try
+        {
+            _cache.Save(rates);
+            return null;
+        }
+        catch (RateCacheException exception)
+        {
+            return exception.Message;
+        }
+    }
 }

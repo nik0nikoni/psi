@@ -3,6 +3,7 @@ using CurrencyConverter.Core.Abstractions;
 using CurrencyConverter.Core.Conversion;
 using CurrencyConverter.Core.Models;
 using CurrencyConverter.Core.Validation;
+using CurrencyConverter.Presentation.Abstractions;
 using CurrencyConverter.Presentation.Mvvm;
 
 namespace CurrencyConverter.Presentation.ViewModels;
@@ -16,6 +17,7 @@ public sealed class MainViewModel : ObservableObject
     private readonly IClock _clock;
     private readonly ConversionCalculator _calculator;
     private readonly AmountValidator _validator;
+    private readonly IUserDialogs _dialogs;
 
     private RateSet? _rates;
     private DateTime _selectedDate;
@@ -31,12 +33,13 @@ public sealed class MainViewModel : ObservableObject
     private string _noticeText = string.Empty;
     private string _statusText = string.Empty;
 
-    public MainViewModel(IRateService rateService, IClock clock, ConversionCalculator calculator, AmountValidator validator)
+    public MainViewModel(IRateService rateService, IClock clock, ConversionCalculator calculator, AmountValidator validator, IUserDialogs dialogs)
     {
         _rateService = rateService;
         _clock = clock;
         _calculator = calculator;
         _validator = validator;
+        _dialogs = dialogs;
         _selectedDate = clock.Today.ToDateTime(TimeOnly.MinValue);
 
         ConvertCommand = new RelayCommand(Convert, () => CanConvert);
@@ -199,19 +202,48 @@ public sealed class MainViewModel : ObservableObject
             case RateLoadStatus.Loaded:
                 UseRates(result.Rates!);
                 StatusText = string.Empty;
-                if (result.IsDifferentDate)
-                {
-                    NoticeText = Texts.OtherDateUsed(result.RequestedDate, result.Rates!.RateDate);
-                }
-
+                NoticeText = string.Join(
+                    Environment.NewLine,
+                    new[]
+                    {
+                        result.IsDifferentDate ? Texts.OtherDateUsed(result.RequestedDate, result.Rates!.RateDate) : null,
+                        result.CacheSaveFailed ? Texts.CacheSaveFailed(result.ErrorMessage ?? string.Empty) : null,
+                    }.OfType<string>());
                 break;
             case RateLoadStatus.NotFound:
+                ClearRates();
                 StatusText = Texts.NotFound(result.RequestedDate);
                 break;
             default:
-                StatusText = Texts.SourceFailed(result.ErrorMessage ?? string.Empty);
+                ApplySourceFailure(result);
                 break;
         }
+    }
+
+    // Without the source the user decides whether the last cached rates are good enough.
+    private void ApplySourceFailure(RateLoadResult result)
+    {
+        var reason = result.ErrorMessage ?? string.Empty;
+        var cached = result.CachedRates;
+        if (cached is not null && _dialogs.Confirm(Texts.OfferCache(reason, cached.RateDate), Texts.WindowTitle))
+        {
+            UseRates(cached);
+            StatusText = string.Empty;
+            NoticeText = Texts.UsingCache(cached.RateDate);
+            return;
+        }
+
+        ClearRates();
+        StatusText = Texts.SourceFailed(reason);
+    }
+
+    private void ClearRates()
+    {
+        _rates = null;
+        Currencies.Clear();
+        RateInfoText = string.Empty;
+        ClearResult();
+        RaiseCommandStates();
     }
 
     private void UseRates(RateSet rates)
