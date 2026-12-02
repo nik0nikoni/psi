@@ -103,16 +103,16 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 ## Phase 7: Tests (branch `lab3-tests`)
 
-- [ ] T023 Create `tests/CurrencyConverter.UnitTests` (xUnit, NSubstitute) and add to the solution; copy a real BNM answer to `tests/CurrencyConverter.UnitTests/TestData/bnm-2026-12-02.xml`
-- [ ] T024 [P] Unit tests for `BnmXmlParser`: real sample, nominal 10/100, empty `ValCurs`, invalid XML, wrong root, bad date, non-positive value/nominal, duplicate codes
-- [ ] T025 [P] Unit tests for `BnmRateSource` with a fake `HttpMessageHandler`: URL format, 200, 404 → null, 500 → unavailable, network exception and timeout → unavailable, malformed body
-- [ ] T026 [P] Unit tests for `ConversionCalculator`: MDL↔X both directions, cross rate, nominal, same currency, round trip (SC-002), non-positive amount
-- [ ] T027 [P] Unit tests for `AmountValidator`: every `AmountError`, comma/dot, spaces
-- [ ] T028 [P] Unit tests for `RateService`: working day, weekend → Friday, step back, `NotFound` after 10, cache save, save failure, `SourceFailed` with/without cache
-- [ ] T029 [P] Unit tests for `JsonRateCache` and `AppOptions`: round trip, missing/corrupted file, locked target, temp file cleanup; argument parsing
-- [ ] T030 Create `tests/CurrencyConverter.UiTests`: `MainViewModel` against acceptance scenarios of US1–US4 with NSubstitute
-- [ ] T031 Create `tests/CurrencyConverter.E2ETests` (`net10.0-windows`, FlaUI.UIA3): local `HttpListener` serving fixture XML; scenarios: convert and swap, invalid input, weekend notice, offline with seeded cache after restart, offline without cache
-- [ ] T032 Fix defects found by the tests and record them for `REPORT.md`
+- [X] T023 Create `tests/CurrencyConverter.UnitTests` (xUnit, NSubstitute) and add to the solution; copy a real BNM answer to `tests/CurrencyConverter.UnitTests/TestData/bnm-2026-12-02.xml`
+- [X] T024 [P] Unit tests for `BnmXmlParser`: real sample, nominal 10/100, empty `ValCurs`, invalid XML, wrong root, bad date, non-positive value/nominal, duplicate codes
+- [X] T025 [P] Unit tests for `BnmRateSource` with a fake `HttpMessageHandler`: URL format, 200, 404 → null, 500 → unavailable, network exception and timeout → unavailable, malformed body
+- [X] T026 [P] Unit tests for `ConversionCalculator`: MDL↔X both directions, cross rate, nominal, same currency, round trip (SC-002), non-positive amount
+- [X] T027 [P] Unit tests for `AmountValidator`: every `AmountError`, comma/dot, spaces
+- [X] T028 [P] Unit tests for `RateService`: working day, weekend → Friday, step back, `NotFound` after 10, cache save, save failure, `SourceFailed` with/without cache
+- [X] T029 [P] Unit tests for `JsonRateCache` and `AppOptions`: round trip, missing/corrupted file, locked target, temp file cleanup; argument parsing
+- [X] T030 Create `tests/CurrencyConverter.UiTests`: `MainViewModel` against acceptance scenarios of US1–US4 with NSubstitute
+- [X] T031 Create `tests/CurrencyConverter.E2ETests` (`net10.0-windows`, FlaUI.UIA3): local `HttpListener` serving fixture XML; scenarios: convert and swap, invalid input, weekend notice, offline with seeded cache after restart, offline without cache
+- [X] T032 Fix defects found by the tests and record them for `REPORT.md`
 
 ---
 
