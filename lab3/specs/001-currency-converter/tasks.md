@@ -110,7 +110,7 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 - [X] T027 [P] Unit tests for `AmountValidator`: every `AmountError`, comma/dot, spaces
 - [X] T028 [P] Unit tests for `RateService`: working day, weekend → Friday, step back, `NotFound` after 10, cache save, save failure, `SourceFailed` with/without cache
 - [X] T029 [P] Unit tests for `JsonRateCache` and `AppOptions`: round trip, missing/corrupted file, locked target, temp file cleanup; argument parsing
-- [ ] T030 Create `tests/CurrencyConverter.UiTests`: `MainViewModel` against acceptance scenarios of US1–US4 with NSubstitute
+- [X] T030 Create `tests/CurrencyConverter.UiTests`: `MainViewModel` against acceptance scenarios of US1–US4 with NSubstitute
 - [ ] T031 Create `tests/CurrencyConverter.E2ETests` (`net10.0-windows`, FlaUI.UIA3): local `HttpListener` serving fixture XML; scenarios: convert and swap, invalid input, weekend notice, offline with seeded cache after restart, offline without cache
 - [ ] T032 Fix defects found by the tests and record them for `REPORT.md`
 
