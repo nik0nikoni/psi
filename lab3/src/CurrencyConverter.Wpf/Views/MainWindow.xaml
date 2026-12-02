@@ -49,6 +49,12 @@
                   ItemsSource="{Binding Currencies}" DisplayMemberPath="Display"
                   SelectedItem="{Binding ToCurrency}" />
 
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Дата курса:" VerticalAlignment="Center" Margin="0,0,12,6" />
+        <DatePicker Grid.Row="4" Grid.Column="1" Margin="0,0,0,6" SelectedDateFormat="Short"
+                    AutomationProperties.AutomationId="RateDate"
+                    SelectedDate="{Binding SelectedDate}"
+                    DisplayDateEnd="{Binding MaxDate, Mode=OneWay}" />
+
         <StackPanel Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,6,0,12">
             <Button Content="Конвертировать" Padding="16,4" IsDefault="True"
                     AutomationProperties.AutomationId="ConvertButton"

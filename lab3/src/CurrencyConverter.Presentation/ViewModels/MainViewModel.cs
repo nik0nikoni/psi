@@ -18,6 +18,8 @@ public sealed class MainViewModel : ObservableObject
     private readonly AmountValidator _validator;
 
     private RateSet? _rates;
+    private DateTime _selectedDate;
+    private int _loadVersion;
     private string _amount = string.Empty;
     private CurrencyOption? _fromCurrency;
     private CurrencyOption? _toCurrency;
@@ -35,6 +37,7 @@ public sealed class MainViewModel : ObservableObject
         _clock = clock;
         _calculator = calculator;
         _validator = validator;
+        _selectedDate = clock.Today.ToDateTime(TimeOnly.MinValue);
 
         ConvertCommand = new RelayCommand(Convert, () => CanConvert);
         SwapCommand = new RelayCommand(Swap, () => FromCurrency is not null && ToCurrency is not null);
@@ -48,6 +51,26 @@ public sealed class MainViewModel : ObservableObject
     public RelayCommand SwapCommand { get; }
 
     public AsyncRelayCommand RefreshCommand { get; }
+
+    public DateTime MaxDate => _clock.Today.ToDateTime(TimeOnly.MinValue);
+
+    // Changing the date reloads the rates; dates in the future are replaced with today.
+    public DateTime SelectedDate
+    {
+        get => _selectedDate;
+        set
+        {
+            var date = value.Date > MaxDate ? MaxDate : value.Date;
+            if (SetProperty(ref _selectedDate, date))
+            {
+                _ = LoadRatesAsync();
+            }
+            else if (date != value.Date)
+            {
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public string Amount
     {
@@ -138,7 +161,9 @@ public sealed class MainViewModel : ObservableObject
 
     public async Task LoadRatesAsync()
     {
-        var requestedDate = _clock.Today;
+        // Only the latest request updates the window when the date is changed several times quickly.
+        var version = ++_loadVersion;
+        var requestedDate = DateOnly.FromDateTime(SelectedDate);
         IsLoading = true;
         StatusText = Texts.Loading;
         NoticeText = string.Empty;
@@ -146,15 +171,24 @@ public sealed class MainViewModel : ObservableObject
         try
         {
             var result = await _rateService.LoadAsync(requestedDate);
-            ApplyLoadResult(result);
+            if (version == _loadVersion)
+            {
+                ApplyLoadResult(result);
+            }
         }
         catch (Exception exception)
         {
-            StatusText = Texts.Unexpected(exception.Message);
+            if (version == _loadVersion)
+            {
+                StatusText = Texts.Unexpected(exception.Message);
+            }
         }
         finally
         {
-            IsLoading = false;
+            if (version == _loadVersion)
+            {
+                IsLoading = false;
+            }
         }
     }
 
@@ -165,6 +199,11 @@ public sealed class MainViewModel : ObservableObject
             case RateLoadStatus.Loaded:
                 UseRates(result.Rates!);
                 StatusText = string.Empty;
+                if (result.IsDifferentDate)
+                {
+                    NoticeText = Texts.OtherDateUsed(result.RequestedDate, result.Rates!.RateDate);
+                }
+
                 break;
             case RateLoadStatus.NotFound:
                 StatusText = Texts.NotFound(result.RequestedDate);

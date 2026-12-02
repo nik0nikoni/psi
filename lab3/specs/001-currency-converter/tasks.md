@@ -82,8 +82,8 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: choose last Sunday; notice names Friday.
 
-- [ ] T018 [US2] Extend `RateService.LoadAsync`: weekend → Friday, step back while source returns null (max 10 attempts), `NotFound` after that, `IsDifferentDate` (data-model.md, State flow)
-- [ ] T019 [US2] Add the date picker binding (`SelectedDate`, `MaxDate` = `IClock.Today`), reload on date change and on Refresh, notice «На … не опубликован, показан курс на …» in `MainViewModel` and `MainWindow.xaml`
+- [X] T018 [US2] Extend `RateService.LoadAsync`: weekend → Friday, step back while source returns null (max 10 attempts), `NotFound` after that, `IsDifferentDate` (data-model.md, State flow)
+- [X] T019 [US2] Add the date picker binding (`SelectedDate`, `MaxDate` = `IClock.Today`), reload on date change and on Refresh, notice «На … не опубликован, показан курс на …» in `MainViewModel` and `MainWindow.xaml`
 
 ---
 
