@@ -36,13 +36,16 @@ class FakeRateSource implements RateSource {
 
   final Map<DateTime, DailyRates> rates;
   final Set<DateTime> failOn = {};
+
+  /// Dates that fail on the first request only, like a short network hiccup.
+  final Set<DateTime> failOnceOn = {};
   bool failAll = false;
   final List<DateTime> requested = [];
 
   @override
   Future<DailyRates?> fetch(DateTime date) async {
     requested.add(date);
-    if (failAll || failOn.contains(date)) {
+    if (failAll || failOn.contains(date) || failOnceOn.remove(date)) {
       throw const RateSourceUnavailableException('нет подключения к интернету');
     }
     return rates[date];
