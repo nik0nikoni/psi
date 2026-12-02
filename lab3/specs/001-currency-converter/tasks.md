@@ -53,13 +53,13 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: run the app online, convert `100 EUR → MDL`, swap, convert again.
 
-- [ ] T009 [P] [US1] Implement `ConversionCalculator.Convert(amount, from, to)` returning `ConversionResult` (`ConvertedAmount`, `DirectRate`, `ReverseRate`; same code → amount) in `src/CurrencyConverter.Core/Conversion/` (data-model.md `ConversionResult.ConvertedAmount`, `ConversionResult.DirectRate`, `ConversionResult.ReverseRate`, research.md §3)
-- [ ] T010 [P] [US1] Implement `BnmXmlParser.Parse(string xml)` returning `RateSet?` (null for no `Valute`, `MalformedRatesException` for invalid data) in `src/CurrencyConverter.Infrastructure/Bnm/BnmXmlParser.cs` (contracts/bnm-xml-source.md)
-- [ ] T011 [US1] Implement `BnmRateSource : IRateSource` (URL format, 404/empty → null, other errors → `RateSourceUnavailableException`) in `src/CurrencyConverter.Infrastructure/Bnm/BnmRateSource.cs` (contracts/bnm-xml-source.md)
-- [ ] T012 [US1] Implement `RateService : IRateService` basic path (request date → `Loaded`) and `RateLoadResult`/`RateLoadStatus` in `src/CurrencyConverter.Core/Services/` and `Models/` (data-model.md `RateLoadResult.Status`)
-- [ ] T013 [P] [US1] Implement `AppOptions.Parse(args)` (`--source-url`, `--data`, defaults `https://www.bnm.md` and `%LOCALAPPDATA%\CurrencyConverter`) in `src/CurrencyConverter.Infrastructure/Configuration/AppOptions.cs` (contracts/ui-and-cli.md, Command line)
-- [ ] T014 [US1] Implement `CurrencyOption`, `Texts` and `MainViewModel` (currency lists with EUR/MDL defaults, swap, convert, `CanConvert`, result/unit rates/rate info texts, `LoadRatesAsync` run asynchronously with `IsLoading` and `StatusText` «Загрузка курсов…», Convert disabled while loading — FR-015) in `src/CurrencyConverter.Presentation/ViewModels/` (contracts/ui-and-cli.md)
-- [ ] T015 [US1] Create `MainWindow.xaml` with all elements and AutomationIds from contracts/ui-and-cli.md, `MessageBoxDialogs : IUserDialogs`, and the composition root in `App.xaml.cs` (no `StartupUri`, `HttpClient` timeout 10 s) in `src/CurrencyConverter.Wpf/`
+- [X] T009 [P] [US1] Implement `ConversionCalculator.Convert(amount, from, to)` returning `ConversionResult` (`ConvertedAmount`, `DirectRate`, `ReverseRate`; same code → amount) in `src/CurrencyConverter.Core/Conversion/` (data-model.md `ConversionResult.ConvertedAmount`, `ConversionResult.DirectRate`, `ConversionResult.ReverseRate`, research.md §3)
+- [X] T010 [P] [US1] Implement `BnmXmlParser.Parse(string xml)` returning `RateSet?` (null for no `Valute`, `MalformedRatesException` for invalid data) in `src/CurrencyConverter.Infrastructure/Bnm/BnmXmlParser.cs` (contracts/bnm-xml-source.md)
+- [X] T011 [US1] Implement `BnmRateSource : IRateSource` (URL format, 404/empty → null, other errors → `RateSourceUnavailableException`) in `src/CurrencyConverter.Infrastructure/Bnm/BnmRateSource.cs` (contracts/bnm-xml-source.md)
+- [X] T012 [US1] Implement `RateService : IRateService` basic path (request date → `Loaded`) and `RateLoadResult`/`RateLoadStatus` in `src/CurrencyConverter.Core/Services/` and `Models/` (data-model.md `RateLoadResult.Status`)
+- [X] T013 [P] [US1] Implement `AppOptions.Parse(args)` (`--source-url`, `--data`, defaults `https://www.bnm.md` and `%LOCALAPPDATA%\CurrencyConverter`) in `src/CurrencyConverter.Infrastructure/Configuration/AppOptions.cs` (contracts/ui-and-cli.md, Command line)
+- [X] T014 [US1] Implement `CurrencyOption`, `Texts` and `MainViewModel` (currency lists with EUR/MDL defaults, swap, convert, `CanConvert`, result/unit rates/rate info texts, `LoadRatesAsync` run asynchronously with `IsLoading` and `StatusText` «Загрузка курсов…», Convert disabled while loading — FR-015) in `src/CurrencyConverter.Presentation/ViewModels/` (contracts/ui-and-cli.md)
+- [X] T015 [US1] Create `MainWindow.xaml` with all elements and AutomationIds from contracts/ui-and-cli.md, `MessageBoxDialogs : IUserDialogs`, and the composition root in `App.xaml.cs` (no `StartupUri`, `HttpClient` timeout 10 s) in `src/CurrencyConverter.Wpf/`
 
 **Checkpoint**: MVP works online.
 
