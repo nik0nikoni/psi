@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CurrencyConverter.Core.Abstractions;
 using CurrencyConverter.Core.Conversion;
 using CurrencyConverter.Core.Models;
+using CurrencyConverter.Core.Validation;
 using CurrencyConverter.Presentation.Mvvm;
 
 namespace CurrencyConverter.Presentation.ViewModels;
@@ -15,6 +15,7 @@ public sealed class MainViewModel : ObservableObject
     private readonly IRateService _rateService;
     private readonly IClock _clock;
     private readonly ConversionCalculator _calculator;
+    private readonly AmountValidator _validator;
 
     private RateSet? _rates;
     private string _amount = string.Empty;
@@ -28,11 +29,12 @@ public sealed class MainViewModel : ObservableObject
     private string _noticeText = string.Empty;
     private string _statusText = string.Empty;
 
-    public MainViewModel(IRateService rateService, IClock clock, ConversionCalculator calculator)
+    public MainViewModel(IRateService rateService, IClock clock, ConversionCalculator calculator, AmountValidator validator)
     {
         _rateService = rateService;
         _clock = clock;
         _calculator = calculator;
+        _validator = validator;
 
         ConvertCommand = new RelayCommand(Convert, () => CanConvert);
         SwapCommand = new RelayCommand(Swap, () => FromCurrency is not null && ToCurrency is not null);
@@ -202,15 +204,15 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        var normalized = Amount.Trim().Replace(',', '.');
-        if (!decimal.TryParse(normalized, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var amount) || amount <= 0)
+        var validation = _validator.Validate(Amount);
+        if (!validation.IsValid)
         {
             ClearResult();
-            AmountError = "Введите положительное число.";
+            AmountError = Texts.AmountErrorMessage(validation.Error);
             return;
         }
 
-        var result = _calculator.Convert(amount, FromCurrency!.Currency, ToCurrency!.Currency);
+        var result = _calculator.Convert(validation.Amount, FromCurrency!.Currency, ToCurrency!.Currency);
         AmountError = string.Empty;
         ResultText = Texts.Result(result);
         UnitRatesText = Texts.UnitRates(result);

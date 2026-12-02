@@ -71,8 +71,8 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: type `-5`, `0`, `abc`, `1,2,3`, empty.
 
-- [ ] T016 [P] [US4] Implement `AmountValidator.Validate(string?)` returning `AmountValidationResult` with `AmountError` in `src/CurrencyConverter.Core/Validation/` (data-model.md `AmountValidationResult.IsValid`, `AmountValidationResult.Amount`, `AmountValidationResult.Error`)
-- [ ] T017 [US4] Use the validator in `MainViewModel.Convert`: show `Texts` message in `AmountError`, clear previous result (spec US4 scenario 3)
+- [X] T016 [P] [US4] Implement `AmountValidator.Validate(string?)` returning `AmountValidationResult` with `AmountError` in `src/CurrencyConverter.Core/Validation/` (data-model.md `AmountValidationResult.IsValid`, `AmountValidationResult.Amount`, `AmountValidationResult.Error`)
+- [X] T017 [US4] Use the validator in `MainViewModel.Convert`: show `Texts` message in `AmountError`, clear previous result (spec US4 scenario 3)
 
 ---
 

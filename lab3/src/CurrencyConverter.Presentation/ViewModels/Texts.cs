@@ -48,5 +48,15 @@ public static class Texts
     public static string CacheSaveFailed(string reason) =>
         $"Курсы загружены, но не сохранены в кэш: {reason}";
 
+    public static string AmountErrorMessage(AmountError error) => error switch
+    {
+        AmountError.Empty => "Введите сумму.",
+        AmountError.NotANumber => "Сумма должна быть числом, например 100 или 12,5.",
+        AmountError.NotPositive => "Сумма должна быть больше нуля.",
+        AmountError.TooLarge => "Слишком большая сумма (не более 15 цифр в целой части).",
+        AmountError.TooManyDecimals => "Не более 4 знаков после запятой.",
+        _ => string.Empty,
+    };
+
     public static string Unexpected(string message) => $"Непредвиденная ошибка: {message}";
 }

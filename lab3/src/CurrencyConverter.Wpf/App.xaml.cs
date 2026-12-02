@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Threading;
 using CurrencyConverter.Core.Conversion;
 using CurrencyConverter.Core.Services;
+using CurrencyConverter.Core.Validation;
 using CurrencyConverter.Infrastructure.Bnm;
 using CurrencyConverter.Infrastructure.Configuration;
 using CurrencyConverter.Infrastructure.Time;
@@ -31,7 +32,7 @@ public partial class App : Application
         _httpClient = new HttpClient { Timeout = RequestTimeout };
 
         var source = new BnmRateSource(_httpClient, options.SourceUrl, new BnmXmlParser(), clock);
-        var viewModel = new MainViewModel(new RateService(source), clock, new ConversionCalculator());
+        var viewModel = new MainViewModel(new RateService(source), clock, new ConversionCalculator(), new AmountValidator());
 
         var mainWindow = new MainWindow { DataContext = viewModel };
         MainWindow = mainWindow;
