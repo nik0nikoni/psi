@@ -67,6 +67,18 @@ The analysis is read-only; remediation is applied separately after approval.
 - Duplication Count: 1
 - Critical Issues Count: 0
 
+## Remediation (applied 2026-12-02, approved by the user)
+
+| ID | Resolution |
+|----|------------|
+| E1 | T004 cites all `RateSet` fields; T020 cites `RateSet.IsFromCache` |
+| E2 | T009 cites `ConversionResult.DirectRate`/`ReverseRate`; T016 cites `AmountValidationResult.IsValid`/`Amount` |
+| E3 | T014 includes `IsLoading`, `StatusText` and disabled Convert while loading (FR-015) |
+| E4 | plan.md Technical Context notes that stepping back is limited to dates without rates |
+| F1 | spec.md US2 scenario 2 now says "preceding Friday" |
+| U1 | spec.md FR-007 states 4 decimals for unit rates |
+| D1 | kept intentionally |
+
 ## Next Actions
 
 No CRITICAL issues; implementation may start after the HIGH/MEDIUM items are fixed. Proposed

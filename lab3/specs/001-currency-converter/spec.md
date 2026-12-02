@@ -61,7 +61,7 @@ check that the result uses Friday's rate and that the notice names Friday's date
 1. **Given** the selected date is a working day with published rates, **When** rates load,
    **Then** the shown rate date equals the selected date and no notice is displayed.
 2. **Given** the selected date is a Saturday or Sunday, **When** rates load, **Then** the rates
-   of the previous working day are used and a notice says that the rate of that day is shown.
+   of the preceding Friday are used and a notice says that the rate of that day is shown.
 3. **Given** the source returns an empty answer (no answer, "not found" or no currencies) for the
    selected date, **When** rates load, **Then** the application steps back one day at a time (at
    most 10 days) to the last date with rates and shows a notice with that date.
@@ -156,7 +156,7 @@ one after another and check that each produces an error message and no result.
   with MDL having rate 1 and nominal 1, using exact decimal arithmetic; the result is shown
   rounded to 2 decimals (4 decimals for results below 1).
 - **FR-007**: Along with the result the window MUST show the direct and reverse unit rates
-  (`1 EUR = x MDL`, `1 MDL = y EUR`).
+  (`1 EUR = x MDL`, `1 MDL = y EUR`), each with 4 decimals.
 - **FR-008**: Converting a currency to itself MUST return the entered amount without error.
 - **FR-009**: The window MUST always show the date of the rate in use and the source name
   "National Bank of Moldova (bnm.md)"; when the cache is used the label MUST say so.

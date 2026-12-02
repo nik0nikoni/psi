@@ -34,7 +34,8 @@ JSON (`System.Text.Json`); tests: xUnit, NSubstitute, FlaUI (UIA3)
 loading
 
 **Constraints**: offline-capable through the cache; HTTP timeout 10 s; at most 10 requests when
-stepping back over days without rates; `decimal` for money
+stepping back over days without rates (only for dates without rates, so the 5 s goal of SC-004
+applies to the usual single request); `decimal` for money
 
 **Scale/Scope**: one window, ~40 currencies, one cached rate set
 
