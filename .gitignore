@@ -3,3 +3,5 @@ obj/
 journal.xlsx
 results.xlsx
 *.log
+rates-cache.json
+*.tmp

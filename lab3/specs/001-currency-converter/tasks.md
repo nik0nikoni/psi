@@ -27,8 +27,8 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Purpose**: solution and projects
 
-- [ ] T001 Create `CurrencyConverter.sln` with projects `src/CurrencyConverter.Core`, `src/CurrencyConverter.Infrastructure`, `src/CurrencyConverter.Presentation` (all `net10.0`, nullable and implicit usings on) and `src/CurrencyConverter.Wpf` (`net10.0-windows`, `UseWPF`); references `Wpf → Presentation, Infrastructure, Core`, `Presentation → Core`, `Infrastructure → Core` (plan.md, Project Structure)
-- [ ] T002 [P] Add `rates-cache.json` and `*.tmp` to the root `.gitignore`
+- [X] T001 Create `CurrencyConverter.sln` with projects `src/CurrencyConverter.Core`, `src/CurrencyConverter.Infrastructure`, `src/CurrencyConverter.Presentation` (all `net10.0`, nullable and implicit usings on) and `src/CurrencyConverter.Wpf` (`net10.0-windows`, `UseWPF`); references `Wpf → Presentation, Infrastructure, Core`, `Presentation → Core`, `Infrastructure → Core` (plan.md, Project Structure)
+- [X] T002 [P] Add `rates-cache.json` and `*.tmp` to the root `.gitignore`
 
 ---
 
@@ -36,12 +36,12 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Purpose**: models and abstractions every story uses
 
-- [ ] T003 [P] Create `Currency` record with `Code`, `Name`, `Nominal`, `RateInMdl`, computed `UnitRate` and static `Mdl` in `src/CurrencyConverter.Core/Models/Currency.cs` (data-model.md `Currency.Code`, `Currency.Nominal`, `Currency.RateInMdl`)
-- [ ] T004 [P] Create `RateSet` (`RateDate`, `SourceName`, `Currencies`, `RetrievedAt`, `IsFromCache`, `Find(code)`), and a factory `RateSet.Create(...)` that adds MDL if absent and sorts by code, in `src/CurrencyConverter.Core/Models/RateSet.cs` (data-model.md `RateSet.RateDate`, `RateSet.SourceName`, `RateSet.Currencies`, `RateSet.RetrievedAt`, `RateSet.IsFromCache`)
-- [ ] T005 [P] Create `IRateSource`, `IRateCache`, `IClock`, `IRateService` in `src/CurrencyConverter.Core/Abstractions/` (data-model.md, Interfaces)
-- [ ] T006 [P] Create `RateSourceException`, `RateSourceUnavailableException`, `MalformedRatesException`, `RateCacheException` in `src/CurrencyConverter.Core/Exceptions/`
-- [ ] T007 [P] Create `SystemClock` in `src/CurrencyConverter.Infrastructure/Time/SystemClock.cs`
-- [ ] T008 [P] Create `ObservableObject`, `RelayCommand`, `AsyncRelayCommand` in `src/CurrencyConverter.Presentation/Mvvm/` and `IUserDialogs` in `src/CurrencyConverter.Presentation/Abstractions/IUserDialogs.cs`
+- [X] T003 [P] Create `Currency` record with `Code`, `Name`, `Nominal`, `RateInMdl`, computed `UnitRate` and static `Mdl` in `src/CurrencyConverter.Core/Models/Currency.cs` (data-model.md `Currency.Code`, `Currency.Nominal`, `Currency.RateInMdl`)
+- [X] T004 [P] Create `RateSet` (`RateDate`, `SourceName`, `Currencies`, `RetrievedAt`, `IsFromCache`, `Find(code)`), and a factory `RateSet.Create(...)` that adds MDL if absent and sorts by code, in `src/CurrencyConverter.Core/Models/RateSet.cs` (data-model.md `RateSet.RateDate`, `RateSet.SourceName`, `RateSet.Currencies`, `RateSet.RetrievedAt`, `RateSet.IsFromCache`)
+- [X] T005 [P] Create `IRateSource`, `IRateCache`, `IClock`, `IRateService` in `src/CurrencyConverter.Core/Abstractions/` (data-model.md, Interfaces)
+- [X] T006 [P] Create `RateSourceException`, `RateSourceUnavailableException`, `MalformedRatesException`, `RateCacheException` in `src/CurrencyConverter.Core/Exceptions/`
+- [X] T007 [P] Create `SystemClock` in `src/CurrencyConverter.Infrastructure/Time/SystemClock.cs`
+- [X] T008 [P] Create `ObservableObject`, `RelayCommand`, `AsyncRelayCommand` in `src/CurrencyConverter.Presentation/Mvvm/` and `IUserDialogs` in `src/CurrencyConverter.Presentation/Abstractions/IUserDialogs.cs`
 
 **Checkpoint**: `dotnet build` succeeds.
 
@@ -53,13 +53,13 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: run the app online, convert `100 EUR → MDL`, swap, convert again.
 
-- [ ] T009 [P] [US1] Implement `ConversionCalculator.Convert(amount, from, to)` returning `ConversionResult` (`ConvertedAmount`, `DirectRate`, `ReverseRate`; same code → amount) in `src/CurrencyConverter.Core/Conversion/` (data-model.md `ConversionResult.ConvertedAmount`, `ConversionResult.DirectRate`, `ConversionResult.ReverseRate`, research.md §3)
-- [ ] T010 [P] [US1] Implement `BnmXmlParser.Parse(string xml)` returning `RateSet?` (null for no `Valute`, `MalformedRatesException` for invalid data) in `src/CurrencyConverter.Infrastructure/Bnm/BnmXmlParser.cs` (contracts/bnm-xml-source.md)
-- [ ] T011 [US1] Implement `BnmRateSource : IRateSource` (URL format, 404/empty → null, other errors → `RateSourceUnavailableException`) in `src/CurrencyConverter.Infrastructure/Bnm/BnmRateSource.cs` (contracts/bnm-xml-source.md)
-- [ ] T012 [US1] Implement `RateService : IRateService` basic path (request date → `Loaded`) and `RateLoadResult`/`RateLoadStatus` in `src/CurrencyConverter.Core/Services/` and `Models/` (data-model.md `RateLoadResult.Status`)
-- [ ] T013 [P] [US1] Implement `AppOptions.Parse(args)` (`--source-url`, `--data`, defaults `https://www.bnm.md` and `%LOCALAPPDATA%\CurrencyConverter`) in `src/CurrencyConverter.Infrastructure/Configuration/AppOptions.cs` (contracts/ui-and-cli.md, Command line)
-- [ ] T014 [US1] Implement `CurrencyOption`, `Texts` and `MainViewModel` (currency lists with EUR/MDL defaults, swap, convert, `CanConvert`, result/unit rates/rate info texts, `LoadRatesAsync` run asynchronously with `IsLoading` and `StatusText` «Загрузка курсов…», Convert disabled while loading — FR-015) in `src/CurrencyConverter.Presentation/ViewModels/` (contracts/ui-and-cli.md)
-- [ ] T015 [US1] Create `MainWindow.xaml` with all elements and AutomationIds from contracts/ui-and-cli.md, `MessageBoxDialogs : IUserDialogs`, and the composition root in `App.xaml.cs` (no `StartupUri`, `HttpClient` timeout 10 s) in `src/CurrencyConverter.Wpf/`
+- [X] T009 [P] [US1] Implement `ConversionCalculator.Convert(amount, from, to)` returning `ConversionResult` (`ConvertedAmount`, `DirectRate`, `ReverseRate`; same code → amount) in `src/CurrencyConverter.Core/Conversion/` (data-model.md `ConversionResult.ConvertedAmount`, `ConversionResult.DirectRate`, `ConversionResult.ReverseRate`, research.md §3)
+- [X] T010 [P] [US1] Implement `BnmXmlParser.Parse(string xml)` returning `RateSet?` (null for no `Valute`, `MalformedRatesException` for invalid data) in `src/CurrencyConverter.Infrastructure/Bnm/BnmXmlParser.cs` (contracts/bnm-xml-source.md)
+- [X] T011 [US1] Implement `BnmRateSource : IRateSource` (URL format, 404/empty → null, other errors → `RateSourceUnavailableException`) in `src/CurrencyConverter.Infrastructure/Bnm/BnmRateSource.cs` (contracts/bnm-xml-source.md)
+- [X] T012 [US1] Implement `RateService : IRateService` basic path (request date → `Loaded`) and `RateLoadResult`/`RateLoadStatus` in `src/CurrencyConverter.Core/Services/` and `Models/` (data-model.md `RateLoadResult.Status`)
+- [X] T013 [P] [US1] Implement `AppOptions.Parse(args)` (`--source-url`, `--data`, defaults `https://www.bnm.md` and `%LOCALAPPDATA%\CurrencyConverter`) in `src/CurrencyConverter.Infrastructure/Configuration/AppOptions.cs` (contracts/ui-and-cli.md, Command line)
+- [X] T014 [US1] Implement `CurrencyOption`, `Texts` and `MainViewModel` (currency lists with EUR/MDL defaults, swap, convert, `CanConvert`, result/unit rates/rate info texts, `LoadRatesAsync` run asynchronously with `IsLoading` and `StatusText` «Загрузка курсов…», Convert disabled while loading — FR-015) in `src/CurrencyConverter.Presentation/ViewModels/` (contracts/ui-and-cli.md)
+- [X] T015 [US1] Create `MainWindow.xaml` with all elements and AutomationIds from contracts/ui-and-cli.md, `MessageBoxDialogs : IUserDialogs`, and the composition root in `App.xaml.cs` (no `StartupUri`, `HttpClient` timeout 10 s) in `src/CurrencyConverter.Wpf/`
 
 **Checkpoint**: MVP works online.
 
@@ -71,8 +71,8 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: type `-5`, `0`, `abc`, `1,2,3`, empty.
 
-- [ ] T016 [P] [US4] Implement `AmountValidator.Validate(string?)` returning `AmountValidationResult` with `AmountError` in `src/CurrencyConverter.Core/Validation/` (data-model.md `AmountValidationResult.IsValid`, `AmountValidationResult.Amount`, `AmountValidationResult.Error`)
-- [ ] T017 [US4] Use the validator in `MainViewModel.Convert`: show `Texts` message in `AmountError`, clear previous result (spec US4 scenario 3)
+- [X] T016 [P] [US4] Implement `AmountValidator.Validate(string?)` returning `AmountValidationResult` with `AmountError` in `src/CurrencyConverter.Core/Validation/` (data-model.md `AmountValidationResult.IsValid`, `AmountValidationResult.Amount`, `AmountValidationResult.Error`)
+- [X] T017 [US4] Use the validator in `MainViewModel.Convert`: show `Texts` message in `AmountError`, clear previous result (spec US4 scenario 3)
 
 ---
 
@@ -82,8 +82,8 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: choose last Sunday; notice names Friday.
 
-- [ ] T018 [US2] Extend `RateService.LoadAsync`: weekend → Friday, step back while source returns null (max 10 attempts), `NotFound` after that, `IsDifferentDate` (data-model.md, State flow)
-- [ ] T019 [US2] Add the date picker binding (`SelectedDate`, `MaxDate` = `IClock.Today`), reload on date change and on Refresh, notice «На … не опубликован, показан курс на …» in `MainViewModel` and `MainWindow.xaml`
+- [X] T018 [US2] Extend `RateService.LoadAsync`: weekend → Friday, step back while source returns null (max 10 attempts), `NotFound` after that, `IsDifferentDate` (data-model.md, State flow)
+- [X] T019 [US2] Add the date picker binding (`SelectedDate`, `MaxDate` = `IClock.Today`), reload on date change and on Refresh, notice «На … не опубликован, показан курс на …» in `MainViewModel` and `MainWindow.xaml`
 
 ---
 
@@ -93,9 +93,9 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Independent check**: quickstart scenarios 6 and 7.
 
-- [ ] T020 [P] [US3] Implement `JsonRateCache : IRateCache` (atomic save via `.tmp`, tolerant load, `IsFromCache = true`) in `src/CurrencyConverter.Infrastructure/Caching/JsonRateCache.cs` (contracts/rate-cache.md, data-model.md `RateSet.IsFromCache`)
-- [ ] T021 [US3] In `RateService`: save every loaded set (save error → `CacheSaveFailed`), on `RateSourceException` return `SourceFailed` with `CachedRates` from the cache
-- [ ] T022 [US3] In `MainViewModel`: for `SourceFailed` ask `IUserDialogs.Confirm` when a cache exists, use it with « · из кэша» and the cache notice; otherwise show the error in `StatusText`; show cache-save notice; wire `JsonRateCache` in `App.xaml.cs`
+- [X] T020 [P] [US3] Implement `JsonRateCache : IRateCache` (atomic save via `.tmp`, tolerant load, `IsFromCache = true`) in `src/CurrencyConverter.Infrastructure/Caching/JsonRateCache.cs` (contracts/rate-cache.md, data-model.md `RateSet.IsFromCache`)
+- [X] T021 [US3] In `RateService`: save every loaded set (save error → `CacheSaveFailed`), on `RateSourceException` return `SourceFailed` with `CachedRates` from the cache
+- [X] T022 [US3] In `MainViewModel`: for `SourceFailed` ask `IUserDialogs.Confirm` when a cache exists, use it with « · из кэша» and the cache notice; otherwise show the error in `StatusText`; show cache-save notice; wire `JsonRateCache` in `App.xaml.cs`
 
 **Checkpoint**: all user stories work; commit and open PR `lab3-implementation → main`.
 
