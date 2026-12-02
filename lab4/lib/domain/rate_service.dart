@@ -103,14 +103,16 @@ class RateService {
 
     final received = <DailyRates>[];
     String? error;
-    try {
-      for (var start = 0; start < missing.length; start += parallelRequests) {
-        final batch = missing.skip(start).take(parallelRequests);
-        final results = await Future.wait(batch.map(_source.fetch));
-        received.addAll(results.whereType<DailyRates>());
+    for (var start = 0; start < missing.length; start += parallelRequests) {
+      final batch = missing.skip(start).take(parallelRequests).toList();
+      final outcomes = await Future.wait(batch.map(_fetchWithRetry));
+      received.addAll(outcomes.map((outcome) => outcome.rates).whereType<DailyRates>());
+      final failures = outcomes.where((outcome) => outcome.error != null).toList();
+      error ??= failures.firstOrNull?.error;
+      // A batch where every request failed means the source is down; waiting for the rest would only add timeouts.
+      if (failures.length == batch.length) {
+        break;
       }
-    } on RateSourceException catch (exception) {
-      error = exception.message;
     }
 
     if (received.isNotEmpty) {
@@ -122,6 +124,21 @@ class RateService {
       ..sort((a, b) => a.date.compareTo(b.date));
 
     return HistoryResult(from: from, to: to, days: days, fromCache: error != null, error: error);
+  }
+
+  /// One failed day must not cost the whole period: an unavailable source is asked once more.
+  Future<({DailyRates? rates, String? error})> _fetchWithRetry(DateTime date) async {
+    for (var attempt = 1;; attempt++) {
+      try {
+        return (rates: await _source.fetch(date), error: null);
+      } on RateSourceUnavailableException catch (exception) {
+        if (attempt >= 2) {
+          return (rates: null, error: exception.message);
+        }
+      } on MalformedRatesException catch (exception) {
+        return (rates: null, error: exception.message);
+      }
+    }
   }
 
   Future<String?> _trySave(List<DailyRates> days) async {

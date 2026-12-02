@@ -189,6 +189,41 @@ void main() {
       expect(store.days.keys, [DateTime.utc(2026, 11, 26)]);
     });
 
+    test('a request that fails once is retried and the period stays complete', () async {
+      for (final day in [DateTime.utc(2026, 11, 30), DateTime.utc(2026, 12, 1), wednesday]) {
+        source.rates[day] = ratesOn(day);
+      }
+      source.failOnceOn.add(DateTime.utc(2026, 12, 1));
+
+      final result = await service.loadHistory(7);
+
+      expect(result.fromCache, isFalse);
+      expect(result.error, isNull);
+      expect(result.days, hasLength(3));
+    });
+
+    test('one day failing twice does not stop the other days', () async {
+      for (final day in [DateTime.utc(2026, 11, 30), wednesday]) {
+        source.rates[day] = ratesOn(day);
+      }
+      source.failOn.add(DateTime.utc(2026, 12, 1));
+
+      final result = await service.loadHistory(7);
+
+      expect(result.days.map((d) => d.date), [DateTime.utc(2026, 11, 30), wednesday]);
+      expect(result.fromCache, isTrue);
+      expect(result.error, 'нет подключения к интернету');
+    });
+
+    test('offline: stops after the first batch instead of waiting for every day', () async {
+      source.failAll = true;
+
+      await service.loadHistory(30);
+
+      // First batch of 4 days, each asked twice.
+      expect(source.requested, hasLength(8));
+    });
+
     test('series gives the pair rate for every day, oldest first', () async {
       source.rates[DateTime.utc(2026, 11, 30)] = ratesOn(DateTime.utc(2026, 11, 30), eurRate: 20.0);
       source.rates[wednesday] = ratesOn(wednesday, eurRate: 21.0);
