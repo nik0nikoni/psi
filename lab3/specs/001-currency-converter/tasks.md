@@ -27,8 +27,8 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Purpose**: solution and projects
 
-- [ ] T001 Create `CurrencyConverter.sln` with projects `src/CurrencyConverter.Core`, `src/CurrencyConverter.Infrastructure`, `src/CurrencyConverter.Presentation` (all `net10.0`, nullable and implicit usings on) and `src/CurrencyConverter.Wpf` (`net10.0-windows`, `UseWPF`); references `Wpf → Presentation, Infrastructure, Core`, `Presentation → Core`, `Infrastructure → Core` (plan.md, Project Structure)
-- [ ] T002 [P] Add `rates-cache.json` and `*.tmp` to the root `.gitignore`
+- [X] T001 Create `CurrencyConverter.sln` with projects `src/CurrencyConverter.Core`, `src/CurrencyConverter.Infrastructure`, `src/CurrencyConverter.Presentation` (all `net10.0`, nullable and implicit usings on) and `src/CurrencyConverter.Wpf` (`net10.0-windows`, `UseWPF`); references `Wpf → Presentation, Infrastructure, Core`, `Presentation → Core`, `Infrastructure → Core` (plan.md, Project Structure)
+- [X] T002 [P] Add `rates-cache.json` and `*.tmp` to the root `.gitignore`
 
 ---
 
@@ -36,12 +36,12 @@ phase (branch `lab3-tests`); each implementation phase states how it is checked.
 
 **Purpose**: models and abstractions every story uses
 
-- [ ] T003 [P] Create `Currency` record with `Code`, `Name`, `Nominal`, `RateInMdl`, computed `UnitRate` and static `Mdl` in `src/CurrencyConverter.Core/Models/Currency.cs` (data-model.md `Currency.Code`, `Currency.Nominal`, `Currency.RateInMdl`)
-- [ ] T004 [P] Create `RateSet` (`RateDate`, `SourceName`, `Currencies`, `RetrievedAt`, `IsFromCache`, `Find(code)`), and a factory `RateSet.Create(...)` that adds MDL if absent and sorts by code, in `src/CurrencyConverter.Core/Models/RateSet.cs` (data-model.md `RateSet.RateDate`, `RateSet.SourceName`, `RateSet.Currencies`, `RateSet.RetrievedAt`, `RateSet.IsFromCache`)
-- [ ] T005 [P] Create `IRateSource`, `IRateCache`, `IClock`, `IRateService` in `src/CurrencyConverter.Core/Abstractions/` (data-model.md, Interfaces)
-- [ ] T006 [P] Create `RateSourceException`, `RateSourceUnavailableException`, `MalformedRatesException`, `RateCacheException` in `src/CurrencyConverter.Core/Exceptions/`
-- [ ] T007 [P] Create `SystemClock` in `src/CurrencyConverter.Infrastructure/Time/SystemClock.cs`
-- [ ] T008 [P] Create `ObservableObject`, `RelayCommand`, `AsyncRelayCommand` in `src/CurrencyConverter.Presentation/Mvvm/` and `IUserDialogs` in `src/CurrencyConverter.Presentation/Abstractions/IUserDialogs.cs`
+- [X] T003 [P] Create `Currency` record with `Code`, `Name`, `Nominal`, `RateInMdl`, computed `UnitRate` and static `Mdl` in `src/CurrencyConverter.Core/Models/Currency.cs` (data-model.md `Currency.Code`, `Currency.Nominal`, `Currency.RateInMdl`)
+- [X] T004 [P] Create `RateSet` (`RateDate`, `SourceName`, `Currencies`, `RetrievedAt`, `IsFromCache`, `Find(code)`), and a factory `RateSet.Create(...)` that adds MDL if absent and sorts by code, in `src/CurrencyConverter.Core/Models/RateSet.cs` (data-model.md `RateSet.RateDate`, `RateSet.SourceName`, `RateSet.Currencies`, `RateSet.RetrievedAt`, `RateSet.IsFromCache`)
+- [X] T005 [P] Create `IRateSource`, `IRateCache`, `IClock`, `IRateService` in `src/CurrencyConverter.Core/Abstractions/` (data-model.md, Interfaces)
+- [X] T006 [P] Create `RateSourceException`, `RateSourceUnavailableException`, `MalformedRatesException`, `RateCacheException` in `src/CurrencyConverter.Core/Exceptions/`
+- [X] T007 [P] Create `SystemClock` in `src/CurrencyConverter.Infrastructure/Time/SystemClock.cs`
+- [X] T008 [P] Create `ObservableObject`, `RelayCommand`, `AsyncRelayCommand` in `src/CurrencyConverter.Presentation/Mvvm/` and `IUserDialogs` in `src/CurrencyConverter.Presentation/Abstractions/IUserDialogs.cs`
 
 **Checkpoint**: `dotnet build` succeeds.
 
